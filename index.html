@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>구레네 시몬의 상처에서 시작된 기적 - 인터랙티브 인포그래픽</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans KR & Playfair Display for elegant headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #0f172a; /* Slate 900 */
+    }
+    .font-serif-elegant {
+      font-family: 'Playfair Display', 'Noto Sans KR', serif;
+    }
+    /* Custom Scrollbar for elegant UI */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    /* Glow animations */
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(234, 179, 8, 0.4)); }
+      50% { transform: scale(1.03); filter: drop-shadow(0 0 15px rgba(234, 179, 8, 0.8)); }
+    }
+    .glow-active {
+      animation: pulse-glow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-amber-500 selection:text-slate-900">
+
+  <!-- Header Section -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Cross & Heart Logo -->
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            구레네 시몬의 기적 <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-medium">설교 인포그래픽</span>
+          </h1>
+          <p class="text-xs text-slate-400">로마서 16장 13절 중심의 복음 패밀리 스토리</p>
+        </div>
+      </div>
+      
+      <!-- Interactive Global Stats -->
+      <div class="flex gap-4 items-center">
+        <div class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-center">
+          <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">복음 전파 지수</span>
+          <span id="gospel-index-val" class="text-sm font-black text-amber-400">120%</span>
+        </div>
+        <div class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-center">
+          <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">화목 실천 수치</span>
+          <span id="harmony-index-val" class="text-sm font-black text-emerald-400">1 / 4 미션</span>
+        </div>
+        <!-- Sound Toggle -->
+        <button onclick="toggleSound()" id="sound-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition" title="효과음 켜기/끄기">
+          <svg id="sound-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- LEFT PANEL: Stories & Interaction (7 Columns on large screens) -->
+    <div class="lg:col-span-7 flex flex-col gap-8">
+      
+      <!-- HERO CARD -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-6 sm:p-8 shadow-2xl">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-4">
+            <span>✨ 2026 가정의 주일 특별 강단</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight font-serif-elegant mb-3">
+            어깨의 흉터가 <span class="text-amber-400 underline decoration-wavy decoration-amber-500/50 underline-offset-4">축복의 면류관</span>으로!
+          </h2>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            억지로 나무 십자가를 짊어지고 가파른 골고다를 올랐던 아프리카 리비아 출신의 남자, <strong>구레네 사람 시몬</strong>. 
+            살점이 뜯기며 원망 가득했던 그의 흉칙한 상처는 어떻게 온 가문을 명예롭게 한 구원의 문이 되었을까요? 
+            인터랙티브 요소를 클릭하며 그의 경이로운 영적 여정을 만나보세요!
+          </p>
+        </div>
+      </section>
+
+      <!-- TIMELINE SLIDER: The Scar Journey -->
+      <section class="bg-slate-900/50 rounded-3xl border border-slate-800 p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span class="text-amber-400">01.</span> 시몬의 기적 타임라인
+          </h3>
+          <span class="text-xs text-slate-400">단계를 클릭하여 확인하세요</span>
+        </div>
+
+        <!-- Progress Track -->
+        <div class="relative mb-8 mt-2">
+          <div class="absolute top-1/2 left-0 right-0 h-1 bg-slate-800 -translate-y-1/2 z-0"></div>
+          <div id="timeline-progress" class="absolute top-1/2 left-0 h-1 bg-amber-500 -translate-y-1/2 z-0 transition-all duration-500" style="width: 0%;"></div>
+          
+          <div class="relative z-10 flex justify-between">
+            <!-- Step Buttons -->
+            <button onclick="setTimelineStep(0)" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-slate-900 border-slate-700 text-slate-400 hover:border-amber-400" id="step-btn-0">1</button>
+            <button onclick="setTimelineStep(1)" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-slate-900 border-slate-700 text-slate-400 hover:border-amber-400" id="step-btn-1">2</button>
+            <button onclick="setTimelineStep(2)" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-slate-900 border-slate-700 text-slate-400 hover:border-amber-400" id="step-btn-2">3</button>
+            <button onclick="setTimelineStep(3)" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-slate-900 border-slate-700 text-slate-400 hover:border-amber-400" id="step-btn-3">4</button>
+          </div>
+        </div>
+
+        <!-- Step Content Card -->
+        <div id="timeline-content-card" class="bg-slate-800/40 rounded-2xl border border-slate-700/50 p-6 min-h-[180px] transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span id="timeline-tag" class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1 block">단계 1</span>
+            <h4 id="timeline-title" class="text-xl font-bold text-white mb-2">원치 않았던 고난의 십자가</h4>
+            <p id="timeline-desc" class="text-slate-300 text-sm leading-relaxed">로마 군인들에게 억지로 끌려가 십자가를 맸을 때, 시몬의 마음은 억울함과 슬픔, 수치로 가득 찼습니다. "왜 하필 나야? 내가 뭘 잘못했다고?"</p>
+          </div>
+          <div class="mt-4 flex justify-between items-center pt-4 border-t border-slate-800/80">
+            <div class="flex gap-2">
+              <span id="timeline-emotion-label" class="text-xs text-slate-400">시몬의 심리:</span>
+              <span id="timeline-emotion" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/10 text-red-400">분노와 절망</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="prevStep()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white disabled:opacity-50" id="prev-step-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+              <button onclick="nextStep()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white disabled:opacity-50" id="next-step-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE FAMILY TREE -->
+      <section class="bg-slate-900/50 rounded-3xl border border-slate-800 p-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-2">
+          <span class="text-amber-400">02.</span> 명예로운 믿음의 가문도
+        </h3>
+        <p class="text-xs text-slate-400 mb-6">시몬의 가족 관계도를 클릭하여 각 인물이 남긴 복음의 기록을 확인하세요.</p>
+
+        <!-- Node Visual Network Layout -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          
+          <!-- Simon Node -->
+          <button onclick="selectFamilyMember('simon')" id="fam-simon" class="p-4 rounded-2xl bg-slate-800 border-2 border-amber-500/50 text-left transition-all duration-200 hover:scale-105">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 mb-3">
+              🪵
+            </div>
+            <h4 class="font-bold text-sm text-white">구레네 시몬</h4>
+            <span class="text-[10px] text-amber-400 font-semibold uppercase">가장 / 십자가 대리인</span>
+          </button>
+
+          <!-- Wife Node -->
+          <button onclick="selectFamilyMember('wife')" id="fam-wife" class="p-4 rounded-2xl bg-slate-800 border-2 border-transparent text-left transition-all duration-200 hover:scale-105 hover:border-slate-700">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-3">
+              👵
+            </div>
+            <h4 class="font-bold text-sm text-white">시몬의 아내</h4>
+            <span class="text-[10px] text-purple-400 font-semibold uppercase">바울의 영적 어머니</span>
+          </button>
+
+          <!-- Alexander Node -->
+          <button onclick="selectFamilyMember('alexander')" id="fam-alexander" class="p-4 rounded-2xl bg-slate-800 border-2 border-transparent text-left transition-all duration-200 hover:scale-105 hover:border-slate-700">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-3">
+              🛡️
+            </div>
+            <h4 class="font-bold text-sm text-white">알렉산더</h4>
+            <span class="text-[10px] text-blue-400 font-semibold uppercase">장남 / 초대교회 기둥</span>
+          </button>
+
+          <!-- Rufus Node -->
+          <button onclick="selectFamilyMember('rufus')" id="fam-rufus" class="p-4 rounded-2xl bg-slate-800 border-2 border-transparent text-left transition-all duration-200 hover:scale-105 hover:border-slate-700">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-3">
+              💡
+            </div>
+            <h4 class="font-bold text-sm text-white">루포</h4>
+            <span class="text-[10px] text-emerald-400 font-semibold uppercase">차남 / 로마 교회 핵심</span>
+          </button>
+        </div>
+
+        <!-- Detail Profile Card -->
+        <div id="family-detail-card" class="bg-gradient-to-r from-amber-950/20 to-slate-800/80 rounded-2xl border border-amber-500/20 p-6 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span id="fam-detail-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">구원의 첫 단추</span>
+                <span id="fam-detail-scripture" class="text-xs text-slate-400 font-mono">막 15:21</span>
+              </div>
+              <h4 id="fam-detail-name" class="text-xl font-bold text-white mb-2">구레네 사람 시몬</h4>
+              <p id="fam-detail-desc" class="text-slate-300 text-sm leading-relaxed mb-4">예루살렘 유월절 예배를 드리기 위해 억만 리 먼 길을 찾아왔다가 영문도 모른 채 예수님의 십자가를 졌습니다. 하지만 십자가 위에서 자비와 용서를 베푸는 예수님의 성안을 가장 가까이 지켜보며 인격적으로 예수를 고백하고 변화되었습니다.</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                  <span class="block text-[11px] text-slate-400 font-bold mb-1">🕊️ 어깨의 흉터가 주는 의미</span>
+                  <p id="fam-detail-legacy" class="text-xs text-slate-300">평생 남은 고통의 흔적이 온 가문을 구원하고 지탱하는 거룩한 면류관이 됨</p>
+                </div>
+                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                  <span class="block text-[11px] text-slate-400 font-bold mb-1">🎯 오늘의 실천 가치</span>
+                  <p id="fam-detail-value" class="text-xs text-slate-300">원망과 억울함의 상황 속에서 하나님의 뜻과 섭리를 발견하기</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT PANEL: Live Visualization & Missions (5 Columns on large screens) -->
+    <div class="lg:col-span-5 flex flex-col gap-8">
+      
+      <!-- INTERACTIVE CANVAS CARD -->
+      <section class="bg-slate-900/50 rounded-3xl border border-slate-800 p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <span class="text-amber-400">03.</span> 복음의 나무 키우기
+            </h3>
+            <p class="text-xs text-slate-400">캔버스를 클릭하여 은혜의 불씨를 퍼트리세요!</p>
+          </div>
+          <!-- Reset Particle Button -->
+          <button onclick="resetCanvas()" class="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition" title="나무 리셋">
+            🔄 리셋
+          </button>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden w-full h-[320px] group cursor-pointer">
+          <canvas id="interactive-canvas" class="absolute inset-0 w-full h-full"></canvas>
+          
+          <!-- Floating Instructions on Canvas -->
+          <div class="absolute bottom-3 left-3 right-3 bg-slate-900/90 backdrop-blur-sm px-3 py-2 rounded-lg border border-slate-800 flex justify-between items-center text-xs pointer-events-none">
+            <span class="text-slate-400">🌳 나무 마디를 클릭하면 영적 가지가 뻗어나갑니다.</span>
+            <span class="text-amber-400 font-bold" id="click-counter">성장: Level 1</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATION & MISSION BOARD -->
+      <section class="bg-slate-900/50 rounded-3xl border border-slate-800 p-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-2">
+          <span class="text-amber-400">04.</span> 우리 가문 복음 미션 보드
+        </h3>
+        <p class="text-xs text-slate-400 mb-4">가정 예배 및 일상에서 온 가족이 함께 실천하는 미션 리스트입니다.</p>
+
+        <!-- Mission Progress Bar -->
+        <div class="mb-5 bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
+          <div id="mission-progress-bar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full transition-all duration-500" style="width: 25%;"></div>
+        </div>
+
+        <!-- Mission Checkboxes -->
+        <div class="space-y-3" id="mission-container">
+          <!-- Item 1 -->
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-800/80 hover:bg-slate-800/70 transition cursor-pointer">
+            <input type="checkbox" checked onchange="toggleMission(this)" class="mt-1 w-4 h-4 rounded text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500 focus:ring-offset-slate-900">
+            <div class="flex-grow">
+              <h5 class="text-sm font-bold text-white flex items-center gap-2">
+                작은 전도자 되기 (집에서 선한 미소 보이기)
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 font-normal">미션 1</span>
+              </h5>
+              <p class="text-xs text-slate-400 mt-1">교회에서 은혜받은 감격을 가족들에게 부드러운 언어와 기쁨의 태도로 흘려보내기</p>
+            </div>
+          </label>
+
+          <!-- Item 2 -->
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-800/80 hover:bg-slate-800/70 transition cursor-pointer">
+            <input type="checkbox" onchange="toggleMission(this)" class="mt-1 w-4 h-4 rounded text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500 focus:ring-offset-slate-900">
+            <div class="flex-grow">
+              <h5 class="text-sm font-bold text-white flex items-center gap-2">
+                이웃과 친구들에게 따뜻한 격려 나누기
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-400 font-normal">미션 2</span>
+              </h5>
+              <p class="text-xs text-slate-400 mt-1">학원이나 학교에서 상처입고 눈물짓는 지체들을 품고 바울을 후원했던 루포의 어머니처럼 돕기</p>
+            </div>
+          </label>
+
+          <!-- Item 3 -->
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-800/80 hover:bg-slate-800/70 transition cursor-pointer">
+            <input type="checkbox" onchange="toggleMission(this)" class="mt-1 w-4 h-4 rounded text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500 focus:ring-offset-slate-900">
+            <div class="flex-grow">
+              <h5 class="text-sm font-bold text-white flex items-center gap-2">
+                우리 집을 복음 기지로 삼기 (친구 초대 기도)
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 font-normal">미션 3</span>
+              </h5>
+              <p class="text-xs text-slate-400 mt-1">예수님을 믿지 않는 친구가 우리 집 문턱을 넘을 때 그리스도의 화목함을 느낄 수 있도록 기도하고 대접하기</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Custom Mission Input Box -->
+        <div class="mt-4 pt-4 border-t border-slate-800 flex gap-2">
+          <input type="text" id="custom-mission-input" placeholder="우리 가족만의 미션을 적어보세요..." class="flex-grow bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-amber-500">
+          <button onclick="addCustomMission()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3 py-2 rounded-lg transition whitespace-nowrap">
+            추가
+          </button>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE STORY QUIZ -->
+      <section class="bg-slate-900/50 rounded-3xl border border-slate-800 p-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-2">
+          <span class="text-amber-400">05.</span> 은혜 속 퀴즈 타임!
+        </h3>
+        <p class="text-xs text-slate-400 mb-4">설교 본문 속 놀라운 지식을 퀴즈로 풀며 점검해 보세요.</p>
+
+        <div id="quiz-box" class="bg-slate-800/30 border border-slate-800 rounded-2xl p-4">
+          <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider mb-1 block" id="quiz-num">질문 1</span>
+          <h4 class="text-sm font-bold text-white mb-3" id="quiz-question">Q. 구레네 시몬의 온 가족이 복음을 영접한 후, 로마 교회에서 활약하며 사도 바울이 '나의 어머니'라고 존경을 표했던 인물은 누구의 부인인가요?</h4>
+          
+          <div class="space-y-2" id="quiz-options">
+            <button onclick="submitAnswer(0)" class="w-full text-left p-2.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 hover:border-slate-700 transition">① 알렉산더의 부인</button>
+            <button onclick="submitAnswer(1)" class="w-full text-left p-2.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 hover:border-slate-700 transition">② 구레네 사람 시몬의 부인 (루포의 어머니)</button>
+            <button onclick="submitAnswer(2)" class="w-full text-left p-2.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 hover:border-slate-700 transition">③ 디모데의 어머니 유니게</button>
+          </div>
+          
+          <!-- Answer Feedback Overlay (Hidden by default) -->
+          <div id="quiz-feedback" class="hidden mt-3 p-3 rounded-lg text-xs font-bold text-center"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Custom Popup Toast (No browser alert rule fallback) -->
+  <div id="toast-message" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 bg-slate-900/95 border border-amber-500/40 text-slate-100 px-5 py-3 rounded-2xl shadow-2xl z-50 transition-all duration-300 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-400 text-sm">✨</div>
+    <div>
+      <h5 class="text-xs font-bold text-white" id="toast-title">공지</h5>
+      <p class="text-[11px] text-slate-300" id="toast-desc">내용</p>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+      <div>
+        <p class="text-xs text-slate-400">구레네 시몬의 가정이 보인 화목의 기적 인포그래픽 - 2026</p>
+        <p class="text-[11px] text-slate-600 mt-1">로마서 16:13 "주 안에서 택하심을 입은 루포와 그의 어머니에게 문안하라 그의 어머니는 곧 내 어머니니라"</p>
+      </div>
+      <div class="flex gap-4">
+        <span class="text-xs bg-slate-900 text-slate-500 px-3 py-1 rounded border border-slate-800">깃허브 업로드 전용 버전</span>
+        <button onclick="showStorySummary()" class="text-xs text-amber-400 hover:underline">설교 요약 원본보기</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sermon Full Summary Modal (Modal is cleaner than alert!) -->
+  <div id="summary-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50 transition-opacity">
+    <div class="bg-slate-900 border border-slate-800 max-w-2xl w-full rounded-3xl p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="text-lg font-bold text-white font-serif-elegant">📜 구레네 시몬 이야기 요약본</h3>
+        <button onclick="closeSummaryModal()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <p><strong>1. 어깨의 흉터:</strong> 평생 흉하고 아픈 흉터였으나, 시간이 흐른 뒤 온 가족을 구원하고 하나님의 놀라운 사역에 참여케 한 영광의 흉터가 되었습니다.</p>
+        <p><strong>2. 먼 아프리카에서 온 순례자:</strong> 시몬은 아프리카 리비아 구레네 출신으로 평생의 소원인 유월절 예배를 위해 왔다가 억지로 십자가를 졌습니다.</p>
+        <p><strong>3. 십자가 위의 변화:</strong> 자비의 눈빛과 저주하지 않고 용서를 비는 예수님의 생생한 모습을 직접 대면하며 시몬은 예수가 구주이심을 알게 되었습니다.</p>
+        <p><strong>4. 흘러가는 구원:</strong> 집으로 돌아온 시몬의 진정성 있는 증거로 아내와 두 아들 알렉산더, 루포가 회심하였으며 초대교회의 찬란한 리더로 자리 잡았습니다.</p>
+        <p><strong>5. 밖으로 활짝 열린 가정:</strong> 사도 바울이 자신의 동역을 기릴 때 시몬의 아내를 지칭하여 "내 어머니"라 칭할 정도로 선교 사역을 적극 지탱하고 사랑을 나누는 복된 믿음의 문이 되었습니다.</p>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeSummaryModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">
+          확인했습니다
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Audio synthesis setup (Using Web Audio API to prevent sound block issues or loading errors)
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    function playBeep(freq, type = 'sine', duration = 0.1) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.type = type;
+        
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.warn('Audio synthesis is not supported on this browser context:', e);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const soundBtn = document.getElementById('sound-btn');
+      const soundSvg = document.getElementById('sound-svg');
+      
+      if (soundEnabled) {
+        soundBtn.classList.add('bg-amber-500/20', 'text-amber-400');
+        soundSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />`;
+        // Quick welcome note
+        playBeep(523.25, 'sine', 0.15); // C5
+        setTimeout(() => playBeep(659.25, 'sine', 0.15), 100); // E5
+        setTimeout(() => playBeep(783.99, 'sine', 0.3), 200); // G5
+        showToast("오디오 사운드 활성화", "인포그래픽 클릭 시 가벼운 효과음이 발생합니다.");
+      } else {
+        soundBtn.classList.remove('bg-amber-500/20', 'text-amber-400');
+        soundSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />`;
+      }
+    }
+
+    // Custom Toast Notification System
+    function showToast(title, desc) {
+      const toast = document.getElementById('toast-message');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+      
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 4000);
+    }
+
+    // Modal Operations
+    function showStorySummary() {
+      playBeep(440, 'triangle', 0.1);
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      playBeep(330, 'sine', 0.1);
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // STORY TIMELINE STATE MACHINE
+    const timelineData = [
+      {
+        title: "원치 않았던 고난의 십자가",
+        desc: "로마 군인들에게 억지로 끌려가 십자가를 맸을 때, 시몬의 마음은 억울함과 슬픔, 수치로 가득 찼습니다. '왜 하필 나야? 내가 도대체 무슨 잘못을 했다고?'",
+        tag: "단계 1",
+        emotion: "분노와 억울함",
+        emotionColor: "bg-red-500/10 text-red-400"
+      },
+      {
+        title: "골고다 언덕 위 은혜의 조우",
+        desc: "피 흘리는 예수의 자비 가득한 눈빛을 바라보고, 조롱자들을 용서해 달라 외치시는 신적인 기도를 들었습니다. 시몬의 가슴에는 예수가 진정 메시아라는 복음의 충격이 몰려왔습니다.",
+        tag: "단계 2",
+        emotion: "거룩한 경외감",
+        emotionColor: "bg-amber-500/10 text-amber-400"
+      },
+      {
+        title: "어깨의 피멍, 가문의 축복이 되다",
+        desc: "예수 처형 후 즉시 집으로 달려간 시몬. 피멍 가득한 어깨를 붙들고 눈물로 구원자 예수를 증거하자 아내와 두 자녀(알렉산더와 루포)의 마음이 활짝 열렸습니다.",
+        tag: "단계 3",
+        emotion: "감격과 가문의 회심",
+        emotionColor: "bg-purple-500/10 text-purple-400"
+      },
+      {
+        title: "울타리를 넘어 온 세계로 흐른 사랑",
+        desc: "자녀들은 초대교회 핵심 리더로 자랐고, 그의 부인은 고독한 전도자 바울의 '어머니'가 되어 기도로 후원했습니다. 억울한 십자가는 세상을 변화시키는 영광의 열쇠가 되었습니다.",
+        tag: "단계 4",
+        emotion: "영원한 명예와 전파",
+        emotionColor: "bg-emerald-500/10 text-emerald-400"
+      }
+    ];
+
+    let currentTimelineStep = 0;
+
+    function updateTimelineUI() {
+      const step = timelineData[currentTimelineStep];
+      
+      // Update Content Card
+      document.getElementById('timeline-tag').textContent = step.tag;
+      document.getElementById('timeline-title').textContent = step.title;
+      document.getElementById('timeline-desc').textContent = step.desc;
+      document.getElementById('timeline-emotion').textContent = step.emotion;
+      
+      // Update Emotion Badge Style
+      const emoBadge = document.getElementById('timeline-emotion');
+      emoBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${step.emotionColor}`;
+
+      // Update Navigation Buttons States
+      document.getElementById('prev-step-btn').disabled = (currentTimelineStep === 0);
+      document.getElementById('next-step-btn').disabled = (currentTimelineStep === timelineData.length - 1);
+
+      // Update Progress line
+      const percent = (currentTimelineStep / (timelineData.length - 1)) * 100;
+      document.getElementById('timeline-progress').style.width = `${percent}%`;
+
+      // Update Step Button Styles
+      for (let i = 0; i < timelineData.length; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (i < currentTimelineStep) {
+          // Completed steps
+          btn.className = "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-amber-500 border-amber-500 text-slate-950 font-bold";
+        } else if (i === currentTimelineStep) {
+          // Active step
+          btn.className = "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-slate-900 border-amber-500 text-amber-400 font-black scale-110 shadow-lg shadow-amber-500/20";
+        } else {
+          // Future steps
+          btn.className = "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none border-2 bg-slate-900 border-slate-700 text-slate-400 hover:border-amber-400";
+        }
+      }
+    }
+
+    function setTimelineStep(index) {
+      if (index >= 0 && index < timelineData.length) {
+        currentTimelineStep = index;
+        updateTimelineUI();
+        playBeep(300 + index * 100, 'sine', 0.1);
+        
+        // Connect to canvas effect
+        addParticleWave(canvas.width / 2, canvas.height / 2, index + 1);
+      }
+    }
+
+    function nextStep() {
+      if (currentTimelineStep < timelineData.length - 1) {
+        setTimelineStep(currentTimelineStep + 1);
+      }
+    }
+
+    function prevStep() {
+      if (currentTimelineStep > 0) {
+        setTimelineStep(currentTimelineStep - 1);
+      }
+    }
+
+
+    // FAMILY MEMBER PROFILES
+    const familyData = {
+      simon: {
+        badge: "구원의 첫 단추",
+        scripture: "마가복음 15:21",
+        name: "구레네 사람 시몬",
+        desc: "예루살렘 유월절 예배를 드리기 위해 억만 리 먼 길(아프리카 리비아)을 찾아왔다가 영문도 모른 채 예수님의 무거운 나무 십자가를 강제로 대신 졌습니다. 하지만 골고다 위에서 자비와 용서를 베푸는 구세주의 모습을 가장 가까이서 목도하며 일평생 예수의 참된 증인이 되었습니다.",
+        legacy: "억지로 지고 갔던 고통의 흔적이 온 가문을 구원하고 지탱하는 거룩한 어깨의 면류관이 됨",
+        value: "내 삶의 원치 않는 무거운 짐을 주님의 섭리로 수용하기"
+      },
+      wife: {
+        badge: "사도 바울의 영적 어머니",
+        scripture: "로마서 16:13",
+        name: "시몬의 아내 (루포의 어머니)",
+        desc: "남편의 피멍 든 어깨를 매개로 온 가족과 함께 주님을 온전히 받아들였습니다. 그녀의 사랑은 자녀에 머물지 않고 사도 바울이 선교 길에 지쳐 쓰러질 때 따뜻한 품과 기도로 보살펴 주어, 바울이 로마서에서 '내 어머니'라 부르는 찬란한 명예를 안았습니다.",
+        legacy: "자신의 울타리 바깥에 있는 지치고 외로운 사역자와 이웃을 친가족으로 품는 통 넓은 사랑",
+        value: "나의 가정 속 화목함을 넘어서 우리 집의 쉼을 나그네에게 나누기"
+      },
+      alexander: {
+        badge: "초대교회의 든든한 기둥",
+        scripture: "사도행전 / 마가복음",
+        name: "알렉산더 (Alexander)",
+        desc: "구레네 시몬의 맏아들로서, 부모에게 전해받은 확실한 예수 그리스도의 대속 신앙을 가슴에 품고 로마와 예루살렘 교회 등에서 존경받는 리더이자 든든한 신앙의 버팀목으로 일생을 헌신하며 교회를 섬겼습니다.",
+        legacy: "부모 세대의 우연한 은혜를 자녀가 위대한 역사적 순종과 열매로 완성시킴",
+        value: "부모의 헌신과 눈물을 보며 신실한 믿음의 유산을 이어가기"
+      },
+      rufus: {
+        badge: "로마 교회의 정예 제자",
+        scripture: "로마서 16:13",
+        name: "루포 (Rufus)",
+        desc: "구레네 시몬의 둘째 아들. 로마 교회 안에서 바울과 수많은 동역자들에게 지목될 만큼 '주 안에서 택하심을 입은 자'라는 영적 찬사를 받았습니다. 믿음의 성숙함과 인격이 교인들에게 큰 위로를 주었던 인물입니다.",
+        legacy: "기독교 역사 전반에 수많은 성도들의 훌륭한 본보기와 영적 기둥이 됨",
+        value: "또래 커뮤니티에서 기둥 역할을 감당하는 작은 청지기 되기"
+      }
+    };
+
+    function selectFamilyMember(key) {
+      const member = familyData[key];
+      if (!member) return;
+
+      playBeep(400, 'triangle', 0.1);
+
+      // Highlight active node in design
+      const keys = ['simon', 'wife', 'alexander', 'rufus'];
+      keys.forEach(k => {
+        const node = document.getElementById(`fam-${k}`);
+        if (k === key) {
+          node.classList.add('border-amber-500', 'bg-amber-950/25', 'scale-105');
+          node.classList.remove('border-transparent', 'bg-slate-800');
+        } else {
+          node.classList.remove('border-amber-500', 'bg-amber-950/25', 'scale-105');
+          node.classList.add('border-transparent', 'bg-slate-800');
+        }
+      });
+
+      // Populate Data
+      document.getElementById('fam-detail-badge').textContent = member.badge;
+      document.getElementById('fam-detail-scripture').textContent = member.scripture;
+      document.getElementById('fam-detail-name').textContent = member.name;
+      document.getElementById('fam-detail-desc').textContent = member.desc;
+      document.getElementById('fam-detail-legacy').textContent = member.legacy;
+      document.getElementById('fam-detail-value').textContent = member.value;
+
+      // Update Canvas tree focus state
+      if (key === 'simon') addParticleWave(150, 220, 5);
+      if (key === 'wife') addParticleWave(220, 150, 5);
+      if (key === 'alexander') addParticleWave(80, 100, 5);
+      if (key === 'rufus') addParticleWave(320, 80, 5);
+    }
+
+
+    // MISSION TRACKER STATE
+    let totalMissionsCount = 3;
+    let checkedMissionsCount = 1; // Default checked 1
+
+    function updateMissionProgress() {
+      const progressBar = document.getElementById('mission-progress-bar');
+      const progressText = document.getElementById('harmony-index-val');
+      
+      const percentage = (checkedMissionsCount / totalMissionsCount) * 100;
+      progressBar.style.width = `${percentage}%`;
+      progressText.textContent = `${checkedMissionsCount} / ${totalMissionsCount} 미션`;
+
+      // Sync with global index (Gospel spreading index based on level)
+      const baseVal = 100 + (checkedMissionsCount * 20);
+      document.getElementById('gospel-index-val').textContent = `${baseVal}%`;
+    }
+
+    function toggleMission(checkbox) {
+      if (checkbox.checked) {
+        checkedMissionsCount++;
+        playBeep(600, 'sine', 0.15);
+        showToast("미션 실천!", "아름다운 가정의 화목이 영적 지수를 높였습니다.");
+        
+        // Spawn energetic canvas burst
+        addParticleWave(canvas.width / 2, canvas.height, 12);
+      } else {
+        checkedMissionsCount--;
+        playBeep(250, 'sine', 0.1);
+      }
+      updateMissionProgress();
+    }
+
+    function addCustomMission() {
+      const input = document.getElementById('custom-mission-input');
+      const text = input.value.trim();
+      if (!text) {
+        showToast("오류", "미션 내용을 입력해 주세요.");
+        return;
+      }
+
+      playBeep(500, 'triangle', 0.1);
+
+      totalMissionsCount++;
+
+      // Create new DOM element
+      const container = document.getElementById('mission-container');
+      
+      const label = document.createElement('label');
+      label.className = "flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-800/80 hover:bg-slate-800/70 transition cursor-pointer";
+      
+      label.innerHTML = `
+        <input type="checkbox" onchange="toggleMission(this)" class="mt-1 w-4 h-4 rounded text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500 focus:ring-offset-slate-900">
+        <div class="flex-grow">
+          <h5 class="text-sm font-bold text-white flex items-center gap-2">
+            ${text}
+            <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 font-normal">직접 추가</span>
+          </h5>
+          <p class="text-xs text-slate-400 mt-1">우리가 소중하게 결단한 가문 전도 가치입니다.</p>
+        </div>
+      `;
+
+      container.appendChild(label);
+      input.value = "";
+      showToast("새로운 미션 등록", "가족과 함께 지켜나갈 목표를 수립했습니다!");
+      updateMissionProgress();
+    }
+
+
+    // INTERACTIVE QUIZ STATE
+    const quizData = [
+      {
+        num: "질문 1",
+        question: "구레네 시몬의 아들 중 마가복음과 사도행전에 훌륭한 제자로 언급되며, 아프리카 출신 가문임에도 로마 교회의 정예 리더로 성장한 시몬의 차남은 누구일까요?",
+        options: [
+          "① 알렉산더 (Alexander)",
+          "② 루포 (Rufus)",
+          "③ 마가 (Mark)"
+        ],
+        correct: 1,
+        successMsg: "정답입니다! 루포는 '주 안에서 택하심을 입은 훌륭한 제자'로 성경에 칭찬받아 기록되었습니다.",
+        failMsg: "아쉽습니다! 정답은 ②번 '루포'입니다. 첫째 아들은 알렉산더입니다."
+      },
+      {
+        num: "질문 2",
+        question: "시몬의 아내(루포의 어머니)를 향해 사도 바울은 로마서 16장 13절에서 어떤 영광스러운 호칭으로 표현했나요?",
+        options: [
+          "① 곧 '나의 어머니'니라",
+          "② 믿음의 영적 파수꾼",
+          "③ 초대교회 최초의 여집사"
+        ],
+        correct: 0,
+        successMsg: "대단합니다! 바울은 선교 여정에서 그녀의 넘치는 모성애와 물심양면의 후원을 깊이 감사히 여겨 친어머니처럼 받들었습니다.",
+        failMsg: "틀렸습니다! 정답은 ①번 '곧 나의 어머니'입니다. 그녀는 바울을 친아들처럼 품어준 선교의 어머니였습니다."
+      }
+    ];
+
+    let currentQuizIndex = 0;
+
+    function submitAnswer(selectedIndex) {
+      const currentQuiz = quizData[currentQuizIndex];
+      const feedback = document.getElementById('quiz-feedback');
+      
+      feedback.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-400', 'bg-red-500/20', 'text-red-400');
+      
+      if (selectedIndex === currentQuiz.correct) {
+        // Correct answer
+        playBeep(880, 'sine', 0.25);
+        feedback.textContent = currentQuiz.successMsg;
+        feedback.classList.add('bg-emerald-500/20', 'text-emerald-400');
+        
+        // Spawn particle blast on canvas
+        addParticleWave(canvas.width / 2, canvas.height / 3, 20);
+
+        // Advance quiz after delay
+        setTimeout(() => {
+          if (currentQuizIndex < quizData.length - 1) {
+            currentQuizIndex++;
+            loadQuiz();
+          } else {
+            showToast("퀴즈 완료!", "축하합니다! 시몬 이야기의 모든 퀴즈를 정복하셨습니다.");
+            resetQuiz();
+          }
+        }, 3500);
+
+      } else {
+        // Wrong answer
+        playBeep(200, 'sine', 0.3);
+        feedback.textContent = currentQuiz.failMsg;
+        feedback.classList.add('bg-red-500/20', 'text-red-400');
+      }
+    }
+
+    function loadQuiz() {
+      const q = quizData[currentQuizIndex];
+      document.getElementById('quiz-num').textContent = q.num;
+      document.getElementById('quiz-question').textContent = q.question;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-2.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 hover:border-slate-700 transition";
+        btn.textContent = opt;
+        btn.onclick = () => submitAnswer(idx);
+        optionsContainer.appendChild(btn);
+      });
+      
+      document.getElementById('quiz-feedback').classList.add('hidden');
+    }
+
+    function resetQuiz() {
+      currentQuizIndex = 0;
+      loadQuiz();
+    }
+
+
+    // HTML5 CANVAS INTERACTIVE PHYSICS ENGINE (The Tree of Gospel)
+    const canvas = document.getElementById('interactive-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let particles = [];
+    let treeNodes = [];
+    let clickGrowthLevel = 1;
+
+    // Resizing with respect to high DPI screens
+    function resizeCanvas() {
+      const rect = canvas.parentNode.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      drawTreeBackground();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Particle Object
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 4 + 2;
+        this.speedX = Math.random() * 4 - 2;
+        this.speedY = Math.random() * -5 - 1; // Always floats upwards
+        this.color = color || 'rgba(245, 158, 11, ' + (Math.random() * 0.7 + 0.3) + ')'; // Default Amber
+        this.gravity = 0.05;
+        this.life = 1;
+        this.decay = Math.random() * 0.015 + 0.008;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.speedY += this.gravity;
+        this.life -= this.decay;
+        if (this.size > 0.2) this.size -= 0.05;
+      }
+
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Static Predefined positions for Tree Nodes
+    function initTreeNodes() {
+      treeNodes = [
+        { x: 0.50, y: 0.85, label: "시몬의 고난", active: true, color: "#ef4444" },  // Root
+        { x: 0.50, y: 0.65, label: "복음의 회심", active: true, color: "#f59e0b" },  // Main stem
+        { x: 0.38, y: 0.50, label: "아내의 순종", active: true, color: "#a855f7" },  // Left branch
+        { x: 0.62, y: 0.48, label: "루포의 선교", active: true, color: "#10b981" },  // Right branch
+        { x: 0.28, y: 0.35, label: "알렉산더", active: true, color: "#3b82f6" },     // Far left fruit
+        { x: 0.72, y: 0.30, label: "바울을 보살핌", active: true, color: "#f43f5e" }  // Far right fruit
+      ];
+    }
+
+    function addParticleWave(startX, startY, count = 8, customColor = null) {
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle(startX, startY, customColor));
+      }
+    }
+
+    // Drawing Beautiful Gospel Tree Graphics
+    function drawTreeBackground() {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Draw stylized golden cross in the middle background
+      ctx.strokeStyle = 'rgba(234, 179, 8, 0.06)';
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.moveTo(w / 2, h * 0.25);
+      ctx.lineTo(w / 2, h * 0.85);
+      ctx.moveTo(w * 0.3, h * 0.45);
+      ctx.lineTo(w * 0.7, h * 0.45);
+      ctx.stroke();
+
+      // Draw Tree Branches with glowing lines
+      ctx.strokeStyle = 'rgba(234, 179, 8, 0.2)';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      // Main trunk
+      ctx.moveTo(w * 0.5, h * 0.85);
+      ctx.quadraticCurveTo(w * 0.48, h * 0.7, w * 0.5, h * 0.65);
+      // Left major branch
+      ctx.moveTo(w * 0.5, h * 0.65);
+      ctx.quadraticCurveTo(w * 0.42, h * 0.58, w * 0.38, h * 0.5);
+      // Right major branch
+      ctx.moveTo(w * 0.5, h * 0.65);
+      ctx.quadraticCurveTo(w * 0.58, h * 0.55, w * 0.62, h * 0.48);
+      // Far Left secondary branch
+      ctx.moveTo(w * 0.38, h * 0.5);
+      ctx.quadraticCurveTo(w * 0.3, h * 0.42, w * 0.28, h * 0.35);
+      // Far Right secondary branch
+      ctx.moveTo(w * 0.62, h * 0.48);
+      ctx.quadraticCurveTo(w * 0.68, h * 0.38, w * 0.72, h * 0.30);
+      ctx.stroke();
+
+      // Draw Nodes / Fruits of the Spirit
+      treeNodes.forEach(node => {
+        const nx = node.x * w;
+        const ny = node.y * h;
+
+        // Outer glow circle
+        ctx.fillStyle = node.color + '1a';
+        ctx.beginPath();
+        ctx.arc(nx, ny, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Node center point
+        ctx.fillStyle = node.color;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Small Text labels
+        ctx.fillStyle = '#94a3b8'; // slate 400
+        ctx.font = 'bold 9px Noto Sans KR';
+        ctx.textAlign = 'center';
+        ctx.fillText(node.label, nx, ny + 18);
+      });
+    }
+
+    // Animation Tick
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Draw foundational graphics
+      drawTreeBackground();
+
+      // Physics update and render particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].life <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Canvas click detection on nodes
+    canvas.addEventListener('click', function(e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      // Sound Synthesizer frequency varies based on mouse Y position
+      const pitch = 800 - (y * 1.5);
+      playBeep(pitch, 'sine', 0.15);
+
+      // Detect node click
+      let clickedAnyNode = false;
+      treeNodes.forEach(node => {
+        const nx = node.x * canvas.width;
+        const ny = node.y * canvas.height;
+        const distance = Math.sqrt((x - nx) ** 2 + (y - ny) ** 2);
+        
+        if (distance < 24) {
+          clickedAnyNode = true;
+          addParticleWave(nx, ny, 15, node.color);
+          
+          // Show relevant Toast message depending on what node they clicked
+          showToast(`🍀 ${node.label} 촉발`, "복음의 씨앗이 가족 구성원 전체로 깊숙이 스며듭니다.");
+          
+          // Highlight related family profile automatically
+          if (node.label.includes("시몬")) selectFamilyMember("simon");
+          if (node.label.includes("아내")) selectFamilyMember("wife");
+          if (node.label.includes("알렉산더")) selectFamilyMember("alexander");
+          if (node.label.includes("루포")) selectFamilyMember("rufus");
+        }
+      });
+
+      if (!clickedAnyNode) {
+        // Just empty space click
+        addParticleWave(x, y, 5);
+      }
+
+      // Increase level indicator
+      clickGrowthLevel++;
+      document.getElementById('click-counter').textContent = `성장: Level ${Math.min(Math.floor(clickGrowthLevel / 5) + 1, 10)}`;
+    });
+
+    function resetCanvas() {
+      particles = [];
+      clickGrowthLevel = 1;
+      document.getElementById('click-counter').textContent = "성장: Level 1";
+      playBeep(350, 'triangle', 0.2);
+      showToast("복음의 숲 정화", "빛의 기지가 새로운 신앙 성장을 위해 비워졌습니다.");
+    }
+
+
+    // INITIAL ONLOAD TRIGGERS
+    window.onload = function() {
+      // 1. Initialize Graphics
+      initTreeNodes();
+      resizeCanvas();
+      
+      // 2. Start Animation Loop
+      animate();
+
+      // 3. Setup Default Active UI States
+      updateTimelineUI();
+      selectFamilyMember('simon');
+      updateMissionProgress();
+      loadQuiz();
+    };
+  </script>
+</body>
+</html>
